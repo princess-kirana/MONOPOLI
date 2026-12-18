@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>KIRANA main MONOPOLI</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#c026d3">
+<style>
+:root{--b1:#ff9ed2;--b2:#c9a0ff}
+*{box-sizing:border-box;margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+html,body{height:100%;overflow:hidden;background:linear-gradient(135deg,var(--b1),var(--b2));color:#3b0764;font-weight:700;user-select:none}
+button{border:0;border-radius:14px;padding:.55em 1em;font-weight:800;color:#fff;background:linear-gradient(#f472b6,#db2777);box-shadow:0 4px 0 #9d174d,0 6px 10px #0004;cursor:pointer;font-size:inherit}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #9d174d}
+button.g{background:linear-gradient(#4ade80,#16a34a);box-shadow:0 4px 0 #166534}
+button.b{background:linear-gradient(#60a5fa,#2563eb);box-shadow:0 4px 0 #1e3a8a}
+button.o{background:linear-gradient(#fdba74,#ea580c);box-shadow:0 4px 0 #9a3412}
+button:disabled{filter:grayscale(1);opacity:.5}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #facc15}
+#app{display:flex;height:100%;gap:1vmin;padding:1vmin;align-items:center;justify-content:center}
+#L{width:15vw;height:100%;display:flex;flex-direction:column;gap:1vmin;overflow:auto}
+#R{width:17vw;height:100%;display:flex;flex-direction:column;gap:1vmin;font-size:max(11px,2.4vmin)}
+.pl{position:relative;border-radius:14px;padding:.8vmin 1vmin;color:#fff;font-size:max(10px,2.3vmin);box-shadow:0 4px 0 #0003;cursor:pointer;border:3px solid #fff8;line-height:1.25}
+.pl.on{outline:4px solid gold;animation:pu .8s infinite alternate}
+.pl.out{opacity:.35}
+.fl{position:absolute;right:6px;top:0;font-weight:900;text-shadow:0 0 3px #000;animation:fy 1.3s forwards;pointer-events:none}
+@keyframes fy{to{transform:translateY(-30px);opacity:0}}
+@keyframes pu{to{transform:scale(1.03)}}
+#bd{flex:1;height:100%;min-width:0;transform-origin:50% 100%;transition:transform .5s;display:grid;grid-template:repeat(11,1fr)/repeat(11,1fr);font-size:calc(min(66vw,100vh)/50);background:linear-gradient(#bbf7d0,#fef9c3);border:3px solid #fff;border-radius:12px;box-shadow:0 8px 0 #0004}
+.d3{transform:perspective(1000px) rotateX(16deg) scale(.96)}.d3 .t{box-shadow:inset 0 -.25em 0 #0002,0 .2em .2em #0003}.d3 .pw span{box-shadow:0 .4em .3em #0007}
+.t{position:relative;background:#fffbe6;border:1px solid #0003;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;overflow:hidden;line-height:1.05;cursor:pointer}
+.t i{display:block;width:100%;height:22%;flex:none}
+.t b{font-size:1.05em;padding:0 1px}
+.t u{text-decoration:none;font-size:.85em;color:#9d174d}
+.t em{font-style:normal;font-size:1.1em}
+.pw{position:absolute;bottom:1px;left:0;right:0;display:flex;justify-content:center;gap:1px}
+.pw span{width:1.7em;height:1.7em;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 3px #0006;animation:bo .5s infinite alternate}
+@keyframes bo{to{transform:translateY(-3px)}}
+#ct{grid-area:2/2/11/11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vmin;padding:1vmin;overflow:hidden}
+#ct img{height:50%;max-width:100%;object-fit:contain;border-radius:16px}
+#lg{font-size:max(10px,2.1vmin);text-align:center;color:#14532d;height:30%;overflow:hidden}
+.card{background:linear-gradient(#fff,#fde7f3);border:3px solid #fff;border-radius:16px;padding:1vmin 1.4vmin;box-shadow:0 4px 0 #0003}
+.dc{font-size:9vmin;line-height:1.1;background:#fff;border-radius:12px;padding:0 .1em;box-shadow:0 5px 0 #0003;display:inline-block;color:#111}
+.rl{animation:rt .15s infinite linear}
+@keyframes rt{to{transform:rotate(360deg)}}
+#go{font-size:1.15em;padding:.8em}
+.ov{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:30}
+#mg{z-index:20}#mn{z-index:40;background:linear-gradient(135deg,var(--b1),var(--b2))}
+.bx{background:#fff;border-radius:20px;padding:2vmin 3vmin;max-width:86vw;max-height:94vh;overflow:auto;border:4px solid #f472b6;font-size:max(12px,2.6vmin);animation:pop .25s;text-align:center}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.bt,.gr{display:flex;gap:1vmin;justify-content:center;flex-wrap:wrap;margin-top:1.5vmin}
+.gr{flex-direction:column;align-items:stretch}
+.lg{max-height:46vh;max-width:70vw}
+.rw{display:flex;align-items:center;gap:1vmin;margin:.5vmin 0;text-align:left}.rw i{width:1.2em;height:1.2em;border-radius:6px;flex:none}.rw span{flex:1}
+.fm{display:grid;grid-template-columns:auto auto;gap:.6vmin 1.5vmin;text-align:left;align-items:center}
+select,input{font-size:inherit;padding:.2em;border-radius:8px;border:2px solid #c084fc;max-width:44vw}
+.cdp{font-size:1.3em;margin:1.5vmin 0;color:#be185d}
+.cf{position:fixed;top:-5vh;font-size:5vmin;z-index:50;animation:cf 3s linear forwards;pointer-events:none}
+@keyframes cf{to{transform:translateY(110vh) rotate(360deg)}}
+#rot{position:fixed;inset:0;background:#7c3aed;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;font-size:6vw;z-index:99;padding:8vw}
+@media(orientation:portrait){#rot{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<div id="rot">📱↻<br>Putar HP kamu ke posisi mendatar (landscape) untuk bermain</div>
+<div id="app"><div id="L"></div>
+<div id="bd"><div id="ct"><img src="assets/logo.png" alt="KIRANA main MONOPOLI"><div id="lg"></div></div></div>
+<div id="R"><div class="card" id="tc"></div><div style="text-align:center"><span class="dc" id="d1">⚀</span> <span class="dc" id="d2">⚁</span></div>
+<button id="go" disabled>🎲 LEMPAR DADU</button>
+<div style="display:flex;gap:.8vmin;flex-wrap:wrap"><button class="g" onclick="if(G&&!P().ai)mgr()">🏠 Kelola</button><button class="b" onclick="menu('m')">☰ Menu</button><button class="o" onclick="cyc()">🎨 Tema</button><button class="b" onclick="$('#bd').classList.toggle('d3')">🧊 3D</button><button onclick="tg(0)" id="bm">🎵 OFF</button><button onclick="tg(1)" id="bs">🔊 ON</button></div></div></div>
+<div class="ov" id="md"></div><div class="ov" id="mg"></div><div class="ov" id="mn"></div>
+<script>
+const M=1e4,$=(s,e=document)=>e.querySelector(s),rp=n=>"Rp "+Math.round(n).toLocaleString("id-ID");
+const COL={br:"#8d5524",lb:"#7dd3fc",pk:"#f472b6",or:"#fb923c",rd:"#ef4444",ye:"#facc15",gr:"#22c55e",bl:"#2563eb"};
+const PC=["#dc2626","#2563eb","#16a34a","#ca8a04"],PN=["Merah","Biru","Hijau","Kuning"],AV=["🧕","👦","👧","🧑‍🎓","🦸","🐱"],F="⚀⚁⚂⚃⚄⚅";
+const IC={go:"➡️",ch:"🎁",cc:"❓",tx:"💸",jv:"👀",pk:"🅿️",gj:"🚔",r:"🚆",u:"💡"};
+const T=[["MULAI","go"],["Medan Baru","p",60,2,"br"],["Dana Umum","ch"],["Bandung Kota","p",60,4,"br"],["Pajak Penghasilan","tx",200],["Stasiun Gambir","r",200],["Bogor","p",100,6,"lb"],["Kesempatan","cc"],["Cirebon","p",100,6,"lb"],["Tegal","p",120,8,"lb"],["Kunjungan Penjara","jv"],["Semarang","p",140,10,"pk"],["Listrik PLN","u",150],["Solo","p",140,10,"pk"],["Yogyakarta","p",160,12,"pk"],["Stasiun Tugu","r",200],["Malang","p",180,14,"or"],["Dana Umum","ch"],["Surabaya","p",180,14,"or"],["Madiun","p",200,16,"or"],["Parkir Gratis","pk"],["Denpasar","p",220,18,"rd"],["Kesempatan","cc"],["Ubud","p",220,18,"rd"],["Kuta","p",240,20,"rd"],["Stasiun Bandung","r",200],["Padang","p",260,22,"ye"],["Medan","p",260,22,"ye"],["Air PDAM","u",150],["Palembang","p",280,24,"ye"],["Masuk Penjara","gj"],["Pontianak","p",300,26,"gr"],["Balikpapan","p",300,26,"gr"],["Dana Umum","ch"],["Manado","p",320,28,"gr"],["Stasiun Jakarta Kota","r",200],["Kesempatan","cc"],["Makassar","p",350,35,"bl"],["Pajak Mewah","tx",100],["Jakarta","p",400,50,"bl"]].map((t,i)=>({i,n:t[0],t:t[1],pr:(t[2]||0)*M,rent:(t[3]||0)*M,g:t[4]}));
+const CARDS={cc:[["Maju ke MULAI, terima Rp2 juta","go",0],["Maju ke Jakarta","go",39],["Maju ke Denpasar","go",21],["Maju ke Semarang","go",11],["Maju ke stasiun terdekat","rail"],["Dividen bank Rp500 rb","m",50],["Kartu BEBAS PENJARA","free"],["Mundur 3 langkah","mv",-3],["Masuk penjara!","jail"],["Perbaikan: Rp250rb/rumah, Rp1jt/hotel","rep",25,100],["Denda ngebut Rp150rb","m",-15],["Maju 3 langkah","mv",3],["Traktir tiap pemain Rp500rb","each",-50],["Pinjaman jatuh tempo, terima Rp1,5jt","m",150],["Menang lomba, hadiah Rp1jt","m",100],["Ke Stasiun Gambir","go",5]],
+ch:[["Kesalahan bank, terima Rp2jt","m",200],["Biaya dokter Rp500rb","m",-50],["Jual saham Rp500rb","m",50],["Kartu BEBAS PENJARA","free"],["Masuk penjara!","jail"],["Ulang tahun! Tiap pemain beri Rp100rb","each",10],["Asuransi cair Rp1jt","m",100],["Biaya rumah sakit Rp1jt","m",-100],["Biaya sekolah Rp1,5jt","m",-150],["Hadiah juara Rp250rb","m",25],["Warisan Rp1jt","m",100],["Restitusi pajak Rp200rb","m",20],["Perbaikan jalan: Rp400rb/rumah, Rp1,15jt/hotel","rep",40,115],["Kontes kecantikan Rp100rb","m",10],["Maju ke MULAI","go",0],["Pengembalian dana Rp1jt","m",100]]};
+const THEMES=[["Pink Cute","#ff9ed2,#c9a0ff"],["Rainbow","#fca5a5,#93c5fd"],["Galaxy","#4c1d95,#1e1b4b"],["Neon","#22d3ee,#e879f9"],["Hutan","#86efac,#15803d"],["Kota Modern","#cbd5e1,#64748b"],["Pantai","#7dd3fc,#fde68a"],["Candy","#fbcfe8,#a5f3fc"],["Dark Gaming","#334155,#0f172a"],["Gold Luxury","#fde047,#b45309"]];
+const MD=[[15e6,0,1],[10e6,20,1],[20e6,0,0],[8e6,0,3],[15e6,0,1],null];
+const ld=(k,d)=>{try{return Object.assign(d,JSON.parse(localStorage.getItem(k))||{})}catch(e){return d}};
+let G=null,sfx=1,mus=0,mi;
+const ST=ld("kmm_st",{games:0,wins:{},big:0,hist:[],time:0});
+const SET=ld("kmm_set",{cash:15e6,rounds:0,ai:1,sp:1,vm:.5,vs:.7,theme:0,mode:0,rows:[{n:"Kirana",t:0,a:0},{n:"Kevin",t:1,a:1},{n:"Kirana Jr",t:1,a:2},{n:"Deni",t:1,a:3}]});
+const P=()=>G.pl[G.t],sleep=ms=>new Promise(r=>setTimeout(r,ms*SET.sp)),hc=i=>(i<11?50:i<21?100:i<31?150:200)*M;
+const same=(i,o)=>T.filter(q=>q.g==T[i].g).every(q=>G.pr[q.i]&&G.pr[q.i].o==o);
+const grp=i=>T.filter(q=>q.g&&q.g==T[i].g);
+// ---- audio
+let AC;function bp(f,d=.1,ty="sine",v=.2,ch){if(ch?!mus:!sfx)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.value=f;g.gain.value=v*(ch?SET.vm:SET.vs);o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const snd={dice:()=>[200,260,220,300].forEach((f,i)=>setTimeout(()=>bp(f,.08,"square"),i*70)),step:()=>bp(520,.05),coin:()=>{bp(880,.1);setTimeout(()=>bp(1320,.15),90)},buy:()=>[600,800,1000].forEach((f,i)=>setTimeout(()=>bp(f,.12),i*90)),jail:()=>bp(120,.5,"sawtooth"),win:()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>bp(f,.25),i*150))};
+function music(){clearInterval(mi);if(!mus)return;let k=0;const n=[262,330,392,330,294,349,440,349];mi=setInterval(()=>bp(n[k++%8],.3,"triangle",.5,1),450)}
+function tg(w){if(w){sfx=!sfx}else{mus=!mus;music()}$("#bm").textContent=mus?"🎵 ON":"🎵 OFF";$("#bs").textContent=sfx?"🔊 ON":"🔊 OFF"}
+// ---- ui helpers
+function ask(h,bs){return new Promise(r=>{const m=$("#md");m.innerHTML=`<div class=bx>${h}<div class=bt></div></div>`;m.style.display="flex";bs.forEach(([l,v,c])=>{const b=document.createElement("button");b.className=c||"";b.innerHTML=l;b.onclick=()=>{m.style.display="none";r(v)};$(".bt",m).append(b)})})}
+function info(h){const m=$("#mg");m.innerHTML=`<div class=bx>${h}<div class=bt><button onclick="$('#mg').style.display='none'">Tutup</button></div></div>`;m.style.display="flex"}
+function say(t){G.lg.unshift(t);G.lg.length=Math.min(G.lg.length,20);$("#lg").innerHTML=G.lg.slice(0,5).map(x=>`<div>${x}</div>`).join("")}
+function fx(p,a){const e=$("#pl"+p.id);if(!e)return;const s=document.createElement("span");s.className="fl";s.style.color=a>0?"#86efac":"#fca5a5";s.textContent=(a>0?"+":"-")+rp(Math.abs(a)).slice(3);e.append(s);setTimeout(()=>s.remove(),1300)}
+function wait(l){const b=$("#go");b.textContent=l;b.disabled=false;return new Promise(r=>b.onclick=()=>{b.disabled=true;r()})}
+function cyc(){SET.theme=(SET.theme+1)%10;th()}
+function th(){const c=THEMES[SET.theme][1].split(",");document.documentElement.style.setProperty("--b1",c[0]);document.documentElement.style.setProperty("--b2",c[1]);localStorage.setItem("kmm_set",JSON.stringify(SET))}
+function fs(){const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).then(()=>screen.orientation&&screen.orientation.lock("landscape")).catch(()=>{})}
+const nw=p=>p.m+Object.keys(G.pr).filter(i=>G.pr[i].o==p.id).reduce((s,i)=>s+T[i].pr*(G.pr[i].mg?.5:1)+G.pr[i].h*hc(i),0);
+const cnt=p=>{let h=0,H=0,n=0;for(const i in G.pr){const x=G.pr[i];if(x.o==p.id){n++;x.h==5?H++:h+=x.h}}return{h,H,n}};
+function draw(){if(!G)return;T.forEach(t=>{const e=$("#t"+t.i),x=G.pr[t.i];e.style.boxShadow=x?`inset 0 0 0 .4em ${G.pl[x.o].c}`:"";e.style.opacity=x&&x.mg?.5:1;$("em",e).textContent=x?(x.h==5?"🏨":"🏠".repeat(x.h)):"";$(".pw",e).innerHTML=G.pl.filter(p=>!p.out&&p.pos==t.i).map(p=>`<span style=background:${p.c}></span>`).join("")});
+$("#L").innerHTML=G.pl.map((p,i)=>{const c=cnt(p);return`<div class="pl ${G.t==i?"on":""} ${p.out?"out":""}" id=pl${i} style=background:${p.c} onclick=pinfo(${i})>${p.av} <b>${p.name}${p.ai?" 🤖":""}</b><br>💰 ${rp(p.m)}<br><small>🏠${c.h} 🏨${c.H} 📜${c.n}${p.jail?" 🚔":""}${p.free?" 🎫"+p.free:""}</small></div>`}).join("");
+const p=P();$("#tc").innerHTML=`<div style="font-size:2.6em;text-align:center">${p.av}</div><div style="text-align:center">Giliran: ${p.name}<br><small>Putaran ${G.round}${G.rl?"/"+G.rl:""}</small></div>`}
+function pinfo(i){const p=G.pl[i],c=cnt(p);info(`<h3>${p.av} ${p.name}</h3>Kekayaan ${rp(nw(p))}<br>Uang ${rp(p.m)} · 🏠${c.h} 🏨${c.H} · Properti ${c.n}<br><small>${Object.keys(G.pr).filter(k=>G.pr[k].o==i).map(k=>T[k].n).join(", ")||"-"}</small><h4>Riwayat transaksi</h4><small>${p.hist.slice(0,8).map(h=>`${h[1]>0?"🟢+":"🔴-"}${rp(Math.abs(h[1]))} ${h[0]}`).join("<br>")||"-"}</small>`)}
+function tinfo(i){const t=T[i],x=G.pr[i],ow=x?G.pl[x.o].name:"Belum dimiliki";let d="";if(t.t=="p")d=`Sewa ${rp(t.rent)} (set lengkap ×2)<br>1🏠 ${rp(t.rent*5)} · 2🏠 ${rp(t.rent*15)} · 3🏠 ${rp(t.rent*45)}<br>4🏠 ${rp(t.rent*80)} · 🏨 ${rp(t.rent*125)}<br>Bangun ${rp(hc(i))}/rumah (hotel = rumah ke-5)`;else if(t.t=="r")d="Sewa Rp250rb, ×2 tiap stasiun tambahan";else if(t.t=="u")d="Sewa 4× dadu (×10 jika punya 2) × Rp10rb";else if(t.t=="tx")d="Bayar "+rp(t.pr);else d="Petak khusus";info(`<h3 style="border-top:.6em solid ${COL[t.g]||"#999"}">${IC[t.t]||""} ${t.n}</h3>${t.pr&&t.t!="tx"?`Harga ${rp(t.pr)} · Hipotek ${rp(t.pr/2)}<br>`:""}${d}<br><b>Pemilik: ${ow}</b>`)}
+// ---- money
+function log(p,a,w){p.hist.unshift([w,a]);p.hist.length=Math.min(p.hist.length,30);if(Math.abs(a)>ST.big)ST.big=Math.abs(a)}
+async function gain(p,a,w){p.m+=a;log(p,a,w);fx(p,a);snd.coin();draw();await sleep(250)}
+function liq(p,a){while(p.m<a){const k=Object.keys(G.pr).filter(i=>G.pr[i].o==p.id).sort((x,y)=>G.pr[y].h-G.pr[x].h);if(!k.length)return;const i=k[0],x=G.pr[i];if(x.h>0){x.h--;p.m+=hc(i)/2;say(`${p.name} menjual bangunan di ${T[i].n}`)}else{const j=k.find(i=>!G.pr[i].mg);if(j==null)return;G.pr[j].mg=1;p.m+=T[j].pr/2;say(`${p.name} menghipotek ${T[j].n}`)}}}
+async function pay(p,a,w,to){liq(p,a);if(p.m>=a){p.m-=a;log(p,-a,w);fx(p,-a);if(to){to.m+=a;log(to,a,w);fx(to,a)}snd.coin();draw();await sleep(300);return true}
+if(to){to.m+=p.m;log(to,p.m,"Aset "+p.name)}p.m=0;p.out=1;Object.keys(G.pr).forEach(i=>{if(G.pr[i].o==p.id){if(to){G.pr[i].o=to.id;G.pr[i].h=0}else delete G.pr[i]}});say(`💥 ${p.name} bangkrut!`);snd.jail();draw();await sleep(900);return false}
+async function buy(p,i,pr){p.m-=pr;log(p,-pr,"Beli "+T[i].n);G.pr[i]={o:p.id,h:0,mg:0};fx(p,-pr);snd.buy();say(`🏷️ ${p.name} membeli ${T[i].n}`);draw();await sleep(400)}
+function rent(i,d){const t=T[i],x=G.pr[i];if(x.mg)return 0;if(t.t=="r")return 25*M*2**(T.filter(q=>q.t=="r"&&G.pr[q.i]&&G.pr[q.i].o==x.o&&!G.pr[q.i].mg).length-1);if(t.t=="u")return d*(T.filter(q=>q.t=="u"&&G.pr[q.i]&&G.pr[q.i].o==x.o).length>1?10:4)*M;return t.rent*(x.h?[1,5,15,45,80,125][x.h]:same(i,x.o)?2:1)}
+// ---- movement
+async function step(p,n){const d=n>0?1:-1;for(let k=0;k<Math.abs(n);k++){p.pos=(p.pos+d+40)%40;snd.step();if(d>0&&p.pos==0)await gain(p,200*M,"Melewati MULAI");draw();await sleep(170)}}
+async function goTo(p,i){while(p.pos!=i)await step(p,1)}
+async function jail(p){p.pos=10;p.jail=1;p.jt=0;p.dbl=0;snd.jail();say(`🚔 ${p.name} masuk penjara`);draw();await sleep(700)}
+async function roll(){snd.dice();const a=$("#d1"),b=$("#d2");a.classList.add("rl");b.classList.add("rl");for(let i=0;i<8;i++){a.textContent=F[Math.random()*6|0];b.textContent=F[Math.random()*6|0];await sleep(70)}a.classList.remove("rl");b.classList.remove("rl");const x=1+Math.random()*6|0,y=1+Math.random()*6|0;a.textContent=F[x-1];b.textContent=F[y-1];say(`🎲 ${P().name}: ${x}+${y}=${x+y}`);await sleep(400);return[x,y]}
+async function land(p,d){const t=T[p.pos];if("pru".includes(t.t)){const x=G.pr[t.i];if(!x)await offer(p,t);else if(x.o!=p.id&&!x.mg){const r=rent(t.i,d),o=G.pl[x.o];say(`${p.name} membayar sewa ${rp(r)} ke ${o.name}`);await pay(p,r,"Sewa "+t.n,o)}}else if(t.t=="tx")await pay(p,t.pr,t.n);else if(t.t=="gj")await jail(p);else if(t.t=="ch"||t.t=="cc")await card(p,t.t)}
+async function offer(p,t){let c;const syn=t.g&&grp(t.i).some(q=>G.pr[q.i]&&G.pr[q.i].o==p.id);
+if(p.ai){c=p.m-t.pr>=[0,2,3,3][SET.ai]*M/(syn?2:1)?1:0;await sleep(500)}else{const d=`<h3 style="border-top:.6em solid ${COL[t.g]||"#999"}">${IC[t.t]||""} ${t.n}</h3>Harga ${rp(t.pr)} · Sewa ${rp(t.t=="p"?t.rent:25*M)}<br>Uangmu ${rp(p.m)}`;c=await ask(d,[...(p.m>=t.pr?[["BELI PROPERTI",1,"g"]]:[]),["LELANG",2,"o"],["LEWATI",0]])}
+if(c==1)await buy(p,t.i,t.pr);else if(c==2)await auction(t)}
+async function auction(t){const act=G.pl.filter(q=>!q.out),inc=t.pr/10;let bid=0,who=null,pass=0,k=0;say("🔨 Lelang "+t.n);
+while(pass<act.length-(who?1:0)){const q=act[k++%act.length];if(q==who)continue;const up=bid+inc;let r=0;if(up<=q.m)r=q.ai?up<=t.pr*[.7,.9,1.1,1.25][SET.ai]:await ask(`<h3>🔨 Lelang ${t.n}</h3>Harga ${rp(t.pr)} · Tawaran ${rp(bid)}<br>${q.name}, uangmu ${rp(q.m)}`,[["Tawar "+rp(up),1,"g"],["Lewati",0]]);if(r){bid=up;who=q;pass=0;say(`${q.name} menawar ${rp(bid)}`);await sleep(300)}else pass++}
+if(who)await buy(who,t.i,bid);else say("Tidak ada yang menawar")}
+async function card(p,k){const d=G.dk[k],ix=d.shift(),c=CARDS[k][ix];if(c[1]!="free")d.push(ix);
+if(p.ai){say(`🃏 ${p.name}: ${c[0]}`);await sleep(1300)}else await ask(`<h3>${k=="cc"?"❓ KESEMPATAN":"🎁 DANA UMUM"}</h3><p class=cdp>${c[0]}</p>`,[["OK"]]);const v=(c[2]||0)*M;
+switch(c[1]){case"m":if(v>0)await gain(p,v,c[0]);else await pay(p,-v,c[0]);break;
+case"go":await goTo(p,c[2]);await land(p,7);break;case"mv":await step(p,c[2]);await land(p,7);break;
+case"rail":{let i=p.pos;do i=(i+1)%40;while(T[i].t!="r");await goTo(p,i);await land(p,7);break}
+case"jail":await jail(p);break;case"free":p.free++;break;
+case"each":for(const q of G.pl.filter(q=>!q.out&&q!=p)){if(p.out)break;if(v<0)await pay(p,-v,c[0],q);else await pay(q,v,c[0],p)}break;
+case"rep":{let a=0;for(const i in G.pr){const x=G.pr[i];if(x.o==p.id)a+=x.h==5?c[3]*M:x.h*c[2]*M}if(a)await pay(p,a,c[0])}}}
+// ---- buildings
+function canB(p,i){const x=G.pr[i];if(T[i].t!="p"||!x||x.o!=p.id||x.mg||x.h>=5||!same(i,p.id)||p.m<hc(i))return 0;const g=grp(i).map(q=>G.pr[q.i]);return g.every(y=>!y.mg)&&x.h<=Math.min(...g.map(y=>y.h))}
+function canS(p,i){const x=G.pr[i];return T[i].t=="p"&&x&&x.o==p.id&&x.h>0&&x.h>=Math.max(...grp(i).map(q=>G.pr[q.i].h))}
+function bld(i,d){const p=P(),x=G.pr[i];if(d>0&&canB(p,i)){p.m-=hc(i);x.h++;log(p,-hc(i),"Bangun "+T[i].n);snd.buy()}else if(d<0&&canS(p,i)){p.m+=hc(i)/2;x.h--;log(p,hc(i)/2,"Jual bangunan "+T[i].n);snd.coin()}else say("Belum bisa: butuh satu set warna lengkap, bangun merata, dan uang cukup");draw();mgr()}
+function mort(i){const p=P(),x=G.pr[i];if(x.mg){const c=T[i].pr*.55;if(p.m>=c){p.m-=c;x.mg=0;log(p,-c,"Tebus "+T[i].n)}}else if(grp(i).every(q=>!G.pr[q.i]||G.pr[q.i].h==0)||!T[i].g){p.m+=T[i].pr/2;x.mg=1;log(p,T[i].pr/2,"Hipotek "+T[i].n)}snd.coin();draw();mgr()}
+function mgr(){const p=P(),k=T.filter(t=>G.pr[t.i]&&G.pr[t.i].o==p.id);info(`<h3>🏠 Kelola Properti · ${rp(p.m)}</h3>`+(k.map(t=>{const x=G.pr[t.i];return`<div class=rw><i style=background:${COL[t.g]||"#999"}></i><span>${t.n} ${x.mg?"🔒":""}${x.h==5?"🏨":"🏠".repeat(x.h)}</span>${t.t=="p"?`<button class=g onclick=bld(${t.i},1)>+ ${rp(hc(t.i))}</button><button class=o onclick=bld(${t.i},-1)>Jual</button>`:""}<button class=b onclick=mort(${t.i})>${x.mg?"Tebus":"Hipotek"}</button></div>`}).join("")||"Belum punya properti"))}
+function aiBuild(p){const res=[3,2.5,2,1.5][SET.ai]*M;for(let n=0;n<8;n++){if(SET.ai==0&&Math.random()<.5)break;const c=T.filter(t=>canB(p,t.i)&&p.m-hc(t.i)>=res).sort((a,b)=>hc(a.i)-hc(b.i)||G.pr[a.i].h-G.pr[b.i].h)[0];if(!c)break;p.m-=hc(c.i);G.pr[c.i].h++;log(p,-hc(c.i),"Bangun "+c.n);say(`🏗️ ${p.name} membangun di ${c.n}`)}
+Object.keys(G.pr).forEach(i=>{const x=G.pr[i];if(x.o==p.id&&x.mg&&p.m>T[i].pr*.55+res*2){p.m-=T[i].pr*.55;x.mg=0}});draw()}
+// ---- turn
+async function jch(p){if(p.ai)return p.free?2:p.m>8*50*M?1:0;const b=[];if(p.free)b.push(["Pakai kartu bebas",2,"g"]);if(p.m>=50*M)b.push(["Bayar denda "+rp(50*M),1,"o"]);b.push(["Coba dadu kembar",0]);return ask(`<h3>🚔 ${p.name} di penjara</h3>Percobaan ke-${p.jt+1} dari 3`,b)}
+async function takeTurn(){const p=P();p.dbl=0;draw();
+for(;;){if(p.ai){await sleep(600);aiBuild(p)}else await wait("🎲 LEMPAR DADU");let a,b,d=0;
+if(p.jail){const c=await jch(p);if(c==1){await pay(p,50*M,"Denda penjara");p.jail=0}else if(c==2){p.free--;p.jail=0}}
+const was=p.jail;[a,b]=await roll();d=a==b&&!was;
+if(was){if(a==b)p.jail=0;else if(++p.jt>=3){await pay(p,50*M,"Denda penjara");p.jail=0}else{say("Belum kembar, tetap di penjara");break}}
+if(p.out)break;if(d&&++p.dbl==3){await jail(p);break}
+await step(p,a+b);await land(p,a+b);if(p.out||p.jail||!d)break;say("🎉 Kembar! Lempar lagi")}
+if(!p.out){if(p.ai)aiBuild(p);else await wait("✔ AKHIRI GILIRAN")}}
+async function play(){draw();while(!G.over){await takeTurn();if(chk())return;const o=G.t,n=G.pl.length;do G.t=(G.t+1)%n;while(P().out);if(G.t<=o)G.round++;if(chk())return;sv();draw()}}
+function chk(){const a=G.pl.filter(p=>!p.out);if(a.length<=1){fin(a[0]||G.pl[0]);return 1}if(G.rl&&G.round>G.rl){fin(a.sort((x,y)=>nw(y)-nw(x))[0]);return 1}}
+const sv=()=>{try{localStorage.setItem("kmm_game",JSON.stringify(G));localStorage.setItem("kmm_st",JSON.stringify(ST))}catch(e){}};
+async function fin(w){G.over=1;snd.win();for(let i=0;i<30;i++){const s=document.createElement("span");s.className="cf";s.textContent=["🎉","⭐","💰","🪙"][i%4];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*1.5+"s";document.body.append(s)}
+ST.games++;ST.wins[w.name]=(ST.wins[w.name]||0)+1;ST.time+=Date.now()-G.t0;ST.hist.unshift({d:new Date().toLocaleDateString("id-ID"),w:w.name,k:rp(nw(w)),r:G.round});ST.hist.length=Math.min(ST.hist.length,20);localStorage.setItem("kmm_st",JSON.stringify(ST));localStorage.removeItem("kmm_game");
+await ask(`<h2>🏆 ${w.name} MENANG!</h2>Kekayaan akhir ${rp(nw(w))}<br>${G.pl.map(p=>`${p.name}: ${rp(nw(p))}`).join("<br>")}`,[["Menu Utama",1]]);location.reload()}
+function newGame(){const r=SET.rows.filter(r=>r.t<2);const sh=n=>[...Array(16).keys()].sort(()=>Math.random()-.5);
+G={pl:r.map((q,i)=>({id:i,name:q.n||"Pemain "+(i+1),av:AV[q.a],c:PC[SET.rows.indexOf(q)],ai:q.t==1,m:SET.cash,pos:0,jail:0,jt:0,free:0,out:0,dbl:0,hist:[]})),pr:{},t:0,round:1,rl:SET.rounds,dk:{cc:sh(),ch:sh()},lg:[],t0:Date.now(),over:0};sv();play()}
+// ---- menu
+const sel=(id,o,v)=>`<select id=${id}>${o.map((x,i)=>`<option value=${i} ${i==v?"selected":""}>${x}</option>`).join("")}</select>`;
+function go(k){localStorage.setItem("kmm_auto",k);location.reload()}
+function md(){const v=+$("#fm").value,m=MD[v];SET.mode=v;if(m){$("#fc").value=m[0];$("#fr").value=m[1];$("#fa").value=m[2]}if(v==4)qk(1)}
+function qk(n){for(let k=0;k<4;k++)$("#rt"+k).value=k==0?0:k<=n?(n==1?1:0):2;if(n==1)$("#rt1").value=1}
+function menu(pg){const mn=$("#mn");mn.style.display="flex";const has=localStorage.getItem("kmm_game");let h;
+if(pg=="m")h=`<img src=assets/logo.png class=lg alt=logo><div class=gr>${has?'<button class=g onclick=go("cont")>▶ LANJUTKAN PERMAINAN</button>':""}<button onclick=menu("n")>🎮 MULAI BERMAIN</button><button class=b onclick=menu("s")>📊 STATISTIK &amp; PERINGKAT</button><button class=o onclick=menu("h")>📖 PANDUAN</button><button class=b onclick=menu("i")>ℹ️ INFORMASI GAME</button><button class=g onclick=fs()>⛶ LAYAR PENUH</button>${G&&!G.over?'<button onclick="$(\'#mn\').style.display=\'none\'">↩ KEMBALI KE GAME</button>':""}</div>`;
+else if(pg=="n")h=`<h3>Pengaturan &amp; Pemain</h3><div class=fm>Mode ${sel("fm",["Klasik","Cepat (20 putaran)","Keluarga","Tantangan (AI Ahli)","Melawan komputer","Bebas"],SET.mode)}Modal awal (Rp)<input id=fc type=number step=500000 value=${SET.cash}>Batas putaran (0=tanpa)<input id=fr type=number value=${SET.rounds}>AI ${sel("fa",["Mudah","Normal","Sulit","Ahli"],SET.ai)}Animasi ${sel("fp",["Cepat","Normal","Lambat"],SET.sp<.8?0:SET.sp>1.2?2:1)}Volume musik<input id=fv type=range min=0 max=1 step=.1 value=${SET.vm}>Volume suara<input id=fu type=range min=0 max=1 step=.1 value=${SET.vs}>Tema ${sel("ft",THEMES.map(t=>t[0]),SET.theme)}</div><div class=bt><button class=b onclick=qk(1)>1 vs Komputer</button><button class=b onclick=qk(2)>2</button><button class=b onclick=qk(3)>3</button><button class=b onclick=qk(4)>4</button></div>${SET.rows.map((r,k)=>`<div class=rw><i style=background:${PC[k]}></i>${sel("ra"+k,AV,r.a)}<input id=rn${k} value="${r.n}" maxlength=10 style=width:30vw>${sel("rt"+k,["Manusia","Komputer","Tidak main"],r.t)}</div>`).join("")}<div class=bt><button class=g onclick=st()>MULAI!</button><button class=o onclick=rs()>RESET</button><button onclick=menu("m")>Kembali</button></div>`;
+else if(pg=="s"){const w=Object.entries(ST.wins).sort((a,b)=>b[1]-a[1]);h=`<h3>📊 Statistik</h3>Total permainan: ${ST.games}<br>Transaksi terbesar: ${rp(ST.big)}<br>Lama bermain: ${Math.round(ST.time/60000)} menit<h4>🏆 Peringkat</h4>${w.map((x,i)=>`${i+1}. ${x[0]} — ${x[1]} menang`).join("<br>")||"Belum ada"}<h4>Riwayat</h4><small>${ST.hist.slice(0,8).map(x=>`${x.d}: ${x.w} menang (${x.k}, putaran ${x.r})`).join("<br>")||"-"}</small>${G&&G.pl?`<h4>Permainan ini</h4><small>${G.pl.map(p=>{const c=cnt(p);return`${p.name}: ${rp(nw(p))} · ${c.n} properti · 🏠${c.h} 🏨${c.H}`}).join("<br>")}</small>`:""}<div class=bt><button onclick=menu("m")>Kembali</button></div>`}
+else if(pg=="h")h=`<h3>📖 Panduan</h3><div style="text-align:left;max-width:70vw">Lempar dadu, jalankan pion, beli properti yang kosong (atau lelang). Kuasai satu set warna lengkap lalu bangun rumah (tombol 🏠 Kelola), maksimal 4 rumah lalu hotel. Pemilik menerima sewa. Dadu kembar = lempar lagi; 3× kembar = penjara. Uang kurang? Bangunan dijual dan properti dihipotek otomatis; jika tetap kurang, kamu bangkrut. Pemain terakhir yang bertahan menang; di mode batas putaran, yang terkaya menang. Ketuk petak atau pemain untuk melihat info.</div><div class=bt><button onclick=menu("m")>Kembali</button></div>`;
+else h=`<h3>KIRANA main MONOPOLI</h3>Dibuat oleh: KIRANA CANTIK<br>Game monopoli digital untuk hiburan keluarga, belajar mengelola uang, membangun strategi, dan berkompetisi dengan menyenangkan.<br>Kritik dan saran: WhatsApp 085604987866<br>Versi 1.0 · © 2026 KIRANA CANTIK<div class=bt><button class=g onclick="window.open('https://wa.me/6285604987866')">HUBUNGI PEMBUAT</button><button onclick=menu("m")>Kembali</button></div>`;
+mn.innerHTML=`<div class=bx>${h}</div>`;if(pg=="n")$("#fm").onchange=md}
+function st(){const v=i=>$("#"+i).value;SET.cash=Math.max(1e6,+v("fc")||15e6);SET.rounds=+v("fr")||0;SET.ai=+v("fa");SET.sp=[.4,1,1.6][v("fp")];SET.vm=+v("fv");SET.vs=+v("fu");SET.theme=+v("ft");SET.mode=+v("fm");SET.rows=SET.rows.map((r,k)=>({n:v("rn"+k),t:+v("rt"+k),a:+v("ra"+k)}));if(SET.rows.filter(r=>r.t<2).length<2)return alert("Pilih minimal 2 pemain.");localStorage.setItem("kmm_set",JSON.stringify(SET));go("new")}
+function rs(){localStorage.removeItem("kmm_set");location.reload()}
+// ---- init
+th();T.forEach(t=>{const i=t.i,e=document.createElement("div");e.className="t";e.id="t"+i;const[r,c]=i<=10?[11,11-i]:i<=20?[21-i,1]:i<=30?[1,i-19]:[i-29,11];e.style.gridArea=`${r}/${c}`;e.innerHTML=`${t.g?`<i style=background:${COL[t.g]}></i>`:""}<b>${IC[t.t]||""}${t.n}</b>${t.pr&&t.t!="tx"?`<u>${t.pr>=1e6?t.pr/1e6+"jt":t.pr/1e3+"rb"}</u>`:""}<em></em><div class=pw></div>`;e.onclick=()=>G&&tinfo(i);$("#bd").append(e)});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("service-worker.js").catch(()=>{});
+const au=localStorage.getItem("kmm_auto");localStorage.removeItem("kmm_auto");
+if(au=="new")newGame();else if(au=="cont"){try{G=JSON.parse(localStorage.getItem("kmm_game"));play()}catch(e){menu("m")}}else menu("m");
+</script></body></html>
