@@ -1,19 +1,28 @@
-name: Ekstrak ZIP
+name: Extract ZIP
+
 on:
-  push:
-    paths: ['update.zip']
+  workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   extract:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          unzip -o update.zip -d .
-          rm update.zip
-          git config user.name "github-actions"
-          git config user.email "actions@github.com"
-          git add -A
-          git commit -m "Update dari update.zip" || echo "tidak ada perubahan"
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          unzip -o KIRANA-MAIN-MONOPOLI.zip -d .
+          rm KIRANA-MAIN-MONOPOLI.zip
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Extract application files" || echo "No changes"
           git push
