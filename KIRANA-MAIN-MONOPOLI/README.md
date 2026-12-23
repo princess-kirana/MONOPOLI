@@ -19,3 +19,5 @@ Bagian penting di index.html: NM0 (nama petak Indonesia), INFO0 (wawasan Indones
 ## Editor di dalam game
 Buka menu utama > ✏️ EDITOR. Ubah nama, harga, sewa, dan wawasan tiap petak, serta teks kartu. Tekan Simpan lalu Terapkan. Hasil edit tersimpan di perangkat dan bisa dikembalikan ke aslinya.
 Cadangan editan: Editor > 📋 Cadangan untuk menyalin editanmu, lalu tempel di HP lain untuk memulihkannya.
+
+Fitur permainan: kuis wawasan A-D, tukar properti, ringkasan akhir permainan.
