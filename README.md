@@ -1,12 +1,96 @@
-# KIRANA main MONOPOLI
-Dibuat oleh KIRANA CANTIK. Kritik dan saran: WhatsApp 085604987866.
+<p align="center">
+  <img src="banner.jpg" alt="Kirana Cantik Creator - Creative Digital Developer" width="100%">
+</p>
 
-## Upload ke GitHub Pages
-1. Buat repository baru di github.com (nama bebas, misal `kirana-monopoli`, Public).
-2. Klik **Add file > Upload files**, lalu unggah SEMUA isi folder ini (index.html, manifest.json, service-worker.js, folder assets). Klik **Commit changes**.
-3. Buka **Settings > Pages**. Di *Build and deployment* pilih **Deploy from a branch**, branch **main**, folder **/ (root)**, lalu **Save**.
-4. Tunggu 1-2 menit. Game bisa dibuka di `https://USERNAME.github.io/kirana-monopoli/`.
-5. Buka sekali dengan internet; setelah itu game bisa dimainkan offline.
+# 🌸 KIRANA CANTIK CREATOR
 
-## Jadi APK Android
-Buka alamat GitHub Pages di https://www.pwabuilder.com, pilih Android, lalu unduh paketnya.
+### 🎮 Creative Digital Developer
+
+Selamat datang di **KIRANA CANTIK CREATOR**!
+
+KIRANA CANTIK CREATOR merupakan ruang kreativitas dan pengembangan teknologi digital yang berfokus pada pembuatan aplikasi web, game interaktif, media edukasi, hiburan, dan berbagai inovasi digital.
+
+Kami percaya bahwa teknologi bukan hanya tentang kecanggihan, tetapi juga tentang kreativitas, manfaat, dan kemudahan bagi semua orang.
+
+---
+
+## 🌟 Visi
+
+Menjadi kreator digital yang terus berinovasi dalam menciptakan teknologi, aplikasi, dan permainan digital yang menarik, bermanfaat, serta mudah diakses oleh masyarakat.
+
+## 🎯 Misi
+
+- Mengembangkan aplikasi digital yang inovatif.
+- Menciptakan game interaktif dan menghibur.
+- Menghadirkan media pembelajaran digital.
+- Mengembangkan teknologi yang mudah digunakan.
+- Mendukung akses melalui smartphone Android.
+- Terus belajar dan mengikuti perkembangan teknologi.
+- Menerima kritik, saran, dan masukan untuk pengembangan yang lebih baik.
+
+---
+
+## 🛠️ Teknologi
+
+Teknologi yang digunakan dalam pengembangan:
+
+- HTML5
+- CSS3
+- JavaScript
+- Responsive Web Design
+- Local Storage
+- API Integration
+- Artificial Intelligence (AI)
+- GitHub
+- GitHub Pages
+- Vercel
+
+## 📱 Platform Pengembangan
+
+Fokus pengembangan pada:
+
+- Android Smartphone
+- Mobile Web Application
+- Desktop Web Application
+- Aplikasi berbasis browser
+- Sistem Offline dan Online
+
+---
+
+## 🌸 Identitas Kreator
+
+- **Creator:** KIRANA CANTIK CREATOR
+- **Maskot:** KIRANA
+- **Karakter:** Gadis chibi berjilbab pink.
+- **Bidang:** Teknologi Digital, Web Development, Game Development, dan Artificial Intelligence.
+
+---
+
+## 🤝 Kritik dan Saran
+
+Kami percaya bahwa kritik merupakan bagian penting dari perkembangan.
+
+Setiap masukan, ide, dan laporan kesalahan sangat berarti untuk meningkatkan kualitas pengembangan.
+
+💬 **WhatsApp:** [085604987866](https://wa.me/6285604987866)
+
+---
+
+## 📜 Lisensi
+
+<p align="center"><img src="gratis.jpg" alt="Gratis digunakan semua orang" width="100%"></p>
+
+Gratis digunakan dan dibagikan. Boleh diubah untuk penggunaan gratis dengan mencantumkan nama karya asli. Selengkapnya di [LICENSE](LICENSE.md).
+
+---
+
+## 🚀 Motto
+
+> "Berawal dari Kreativitas, Berkembang dengan Teknologi, dan Berkarya Tanpa Batas."
+
+---
+
+<p align="center">
+  © 2026 KIRANA CANTIK CREATOR<br>
+  Created with Creativity and Technology.
+</p>
